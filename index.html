@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Links</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+        }
+
+        .link-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Welcome to My Links</h1>
+    <p>Visitor Count: <span id="visitor-count">Loading...</span></p>
+
+    <div class="link-card">
+        <h2>My Portfolio</h2>
+        <p>A preview of my recent work.</p>
+        <a href="#">Visit Portfolio</a>
+    </div>
+
+    <script>
+        // Get the current count from local memory, or start at 0
+        let count = localStorage.getItem('visits') || 0;
+        count++; // Add 1 to the count
+        localStorage.setItem('visits', count); // Save the new count
+
+        // Update the HTML text to show the new count
+        document.getElementById('visitor-count').innerText = count;
+    </script>
+</body>
+
+</html>
